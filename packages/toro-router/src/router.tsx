@@ -27,7 +27,8 @@ export function createRouter({
 }: RouterConfig) {
   const routeMap = new Map<string, Route<any>>();
   for (const r of routes) {
-    routeMap.set(r.key, r);
+    // Normalize route keys for lookups.
+    routeMap.set(r.key.toLowerCase(), r);
   }
 
   return {
